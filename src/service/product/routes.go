@@ -17,7 +17,7 @@ func NewHandler(store types.ProductStore) *Handler {
 }
 
 func (h *Handler) RegisterRoutes(router *mux.Router) {
-	router.HandleFunc("/products", h.HandleCreateProduct).Methods(http.MethodPost)
+	router.HandleFunc("/products", h.HandleCreateProduct).Methods(http.MethodGet)
 }
 
 func (h *Handler) HandleCreateProduct(w http.ResponseWriter, r *http.Request) {
