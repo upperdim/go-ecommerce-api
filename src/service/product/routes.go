@@ -17,10 +17,10 @@ func NewHandler(store types.ProductStore) *Handler {
 }
 
 func (h *Handler) RegisterRoutes(router *mux.Router) {
-	router.HandleFunc("/products", h.HandleCreateProduct).Methods(http.MethodGet)
+	router.HandleFunc("/products", h.HandleGetProducts).Methods(http.MethodGet)
 }
 
-func (h *Handler) HandleCreateProduct(w http.ResponseWriter, r *http.Request) {
+func (h *Handler) HandleGetProducts(w http.ResponseWriter, r *http.Request) {
 	products, err := h.store.GetProducts()
 	if err != nil {
 		utils.WriteError(w, http.StatusInternalServerError, err)
