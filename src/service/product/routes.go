@@ -18,6 +18,7 @@ func NewHandler(store types.ProductStore) *Handler {
 
 func (h *Handler) RegisterRoutes(router *mux.Router) {
 	router.HandleFunc("/products", h.HandleGetProducts).Methods(http.MethodGet)
+	router.HandleFunc("/products", h.HandleCreateProduct).Methods(http.MethodPost)
 }
 
 func (h *Handler) HandleGetProducts(w http.ResponseWriter, r *http.Request) {
@@ -28,4 +29,27 @@ func (h *Handler) HandleGetProducts(w http.ResponseWriter, r *http.Request) {
 	}
 
 	utils.WriteJson(w, http.StatusOK, products)
+}
+
+func (h *Handler) HandleCreateProduct(w http.ResponseWriter, r *http.Request) {
+	var payload types.CreateProductPayload
+
+	if err := utils.ParseJson(r, &payload); err != nil {
+		utils.WriteError(w, http.StatusBadRequest, err)
+		return
+	}
+
+	err := h.store.CreateProduct(types.Product{
+		Name: payload.Name,
+		Description: payload.Description,
+		Image: payload.Image,
+		Price: payload.Price,
+		Quantity: payload.Quantity,
+	})
+	if err != nil {
+		utils.WriteError(w, http.StatusInternalServerError, err)
+		return
+	}
+
+	utils.WriteJson(w, http.StatusCreated, nil)
 }
